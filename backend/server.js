@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const healthRoutes = require("./routes/healthRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+const categoryRoutes = require("./routes/categoryRoutes");
 
 dotenv.config();
 
@@ -13,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api", healthRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
