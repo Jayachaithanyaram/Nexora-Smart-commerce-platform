@@ -51,9 +51,10 @@ const createProduct = async (req, res, next) => {
         next(error);
     }
 };
+
 const getProducts = async (req, res, next) => {
     try {
-        const { search } = req.query;
+        const { search, category } = req.query;
 
         const filter = {
             status: "active"
@@ -64,6 +65,10 @@ const getProducts = async (req, res, next) => {
                 { name: { $regex: search, $options: "i" } },
                 { brand: { $regex: search, $options: "i" } }
             ];
+        }
+
+        if (category) {
+            filter.category = category;
         }
 
         const products = await Product.find(filter)
@@ -78,5 +83,6 @@ const getProducts = async (req, res, next) => {
         next(error);
     }
 };
+
 
 module.exports = { createProduct, getProducts };
