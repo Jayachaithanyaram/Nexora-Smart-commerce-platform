@@ -53,9 +53,21 @@ const createProduct = async (req, res, next) => {
 };
 const getProducts = async (req, res, next) => {
     try {
-        const products = await Product.find({
+        const { search } = req.query;
+
+        const filter = {
             status: "active"
-        }).populate("category", "name slug");
+        };
+
+        if (search) {
+            filter.$or = [
+                { name: { $regex: search, $options: "i" } },
+                { brand: { $regex: search, $options: "i" } }
+            ];
+        }
+
+        const products = await Product.find(filter)
+            .populate("category", "name slug");
 
         res.status(200).json({
             success: true,
