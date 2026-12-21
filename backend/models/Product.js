@@ -1,4 +1,4 @@
-    const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
     {
@@ -39,7 +39,11 @@ const productSchema = new mongoose.Schema(
         price: {
             type: Number,
             required: true,
-            min: 1
+            min: 1,
+            validate: {
+                validator: Number.isInteger,
+                message: "Price must be a whole number in paise"
+            }
         },
         stock: {
             type: Number,

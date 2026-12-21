@@ -30,6 +30,10 @@ const errorHandler = (err, req, res, next) => {
             .map((error) => error.message)
             .join(", ");
     }
+    if (err.name === "CastError") {
+        statusCode = 400;
+        message = "Invalid resource ID";
+    }
 
     res.status(statusCode).json({
         success: false,
@@ -40,4 +44,3 @@ const errorHandler = (err, req, res, next) => {
 };
 
 module.exports = { notFound, errorHandler };
-
