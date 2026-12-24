@@ -35,4 +35,4 @@ const getCategories = async (req, res, next) => {
     }
 };
 
-module.exports = { createCategory, getCategories };
+module.exports = { createCategory, getCategories};
